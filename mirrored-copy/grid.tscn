@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://brpr6dj5sf7d3"]
+
+[ext_resource type="Texture2D" uid="uid://ckwtjj6xgs6x1" path="res://assets/grid.png" id="1_ebq2e"]
+
+[node name="grid" type="Sprite2D" unique_id=1531137454]
+texture = ExtResource("1_ebq2e")
