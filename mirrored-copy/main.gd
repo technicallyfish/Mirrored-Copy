@@ -25,4 +25,5 @@ func _on_player_grid_updated() -> void:
 	if player_grid.grid_data == mirror_grid.mirrored_grid_data:
 		print("yay we have a winner")
 		await get_tree().create_timer(0.5).timeout
+		# remember to add a way to stop clicks between levels
 		new_game()

@@ -11,7 +11,7 @@ position = Vector2(300, 300)
 
 [node name="mirrorGrid" parent="Camera2D" unique_id=1531137454 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, 0)
-is_x_grid = true
+is_xy_pos_grid = true
 
 [node name="mirrorGridE" parent="Camera2D" unique_id=748410764 instance=ExtResource("1_ig7tw")]
 position = Vector2(650, 0)
