@@ -22,5 +22,5 @@ func new_game():
 	mirror_grid.generate_blocks(total_blocks)
 	
 func _on_player_grid_updated() -> void:
-	if player_grid.grid_data == mirror_grid.grid_data:
+	if player_grid.grid_data == mirror_grid.mirrored_grid_data:
 		print("yay we have a winner")

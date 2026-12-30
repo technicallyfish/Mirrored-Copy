@@ -8,6 +8,7 @@ signal grid_updated
 @export var yellow_block_scene : PackedScene
 
 var grid_data : Array
+var mirrored_grid_data : Array
 var grid_pos : Vector2i
 var global_pos : Vector2i
 var grid_size : int
@@ -42,6 +43,14 @@ func generate_blocks(total_blocks):
 			grid_data[grid_y][grid_x] = placed
 			place_block(Vector2i(grid_x * cell_size, grid_y * cell_size))
 			blocks_placed_count += 1
+	generate_mirrored_grid_data()
+
+func generate_mirrored_grid_data():
+	mirrored_grid_data = grid_data.duplicate(true)
+	for grid_y in range(3):
+		var og_left = mirrored_grid_data[grid_y][0]
+		mirrored_grid_data[grid_y][0] = mirrored_grid_data[grid_y][2]
+		mirrored_grid_data[grid_y][2] = og_left
 
 # player functions
 func _input(event: InputEvent) -> void:
