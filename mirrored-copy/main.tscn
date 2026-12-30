@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bg2253l3nync" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://brpr6dj5sf7d3" path="res://grid.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b1p4mb8mytp2i" path="res://block_blue.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c62gfp6pj0yle" path="res://block_yellow.tscn" id="3_lquwl"]
 
 [node name="main" type="Node" unique_id=452103639]
 script = ExtResource("1_0xm2m")
+blue_block_scene = ExtResource("2_1bvp3")
+yellow_block_scene = ExtResource("3_lquwl")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1288712203]
 position = Vector2(300, 300)
