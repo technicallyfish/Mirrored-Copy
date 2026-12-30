@@ -1,0 +1,78 @@
+extends Sprite2D
+
+signal grid_updated
+
+@export var is_player_grid : bool
+
+@export var blue_block_scene : PackedScene
+@export var yellow_block_scene : PackedScene
+
+var grid_data : Array
+var grid_pos : Vector2i
+var global_pos : Vector2i
+var grid_size : int
+var cell_size : int
+
+var placed = 1
+var empty = 0
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	grid_size = texture.get_width()
+	cell_size = grid_size / 3
+	clear_grid()
+
+# level functions
+func clear_grid():
+	grid_data = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+	for child in get_children():
+		child.queue_free()
+
+func generate_blocks(total_blocks):
+	if is_player_grid:
+		return
+	
+	var blocks_placed_count = 0
+	
+	while blocks_placed_count < total_blocks:
+		var grid_x = randi() % 3 
+		var grid_y = randi() % 3
+		
+		if grid_data[grid_y][grid_x] == empty:
+			grid_data[grid_y][grid_x] = placed
+			place_block(Vector2i(grid_x * cell_size, grid_y * cell_size))
+			blocks_placed_count += 1
+
+# player functions
+func _input(event: InputEvent) -> void:
+	if not is_player_grid:
+		return
+	
+	if event.is_action_pressed("place"):
+		global_pos = get_global_mouse_position()
+		if (global_pos.x >= 0) and (global_pos.x < grid_size) and (global_pos.y >= 0) and (global_pos.y < grid_size):
+			grid_pos = Vector2i(global_pos / cell_size)
+			if grid_data[grid_pos.y][grid_pos.x] == empty:
+				grid_data[grid_pos.y][grid_pos.x] = placed
+				place_block(grid_pos * cell_size)
+				print(grid_data)
+			else:
+				grid_data[grid_pos.y][grid_pos.x] = empty
+				remove_block(grid_pos * cell_size)
+				print(grid_data)
+			grid_updated.emit()
+	
+func place_block(position):
+	var block
+	if is_player_grid:
+		block = blue_block_scene.instantiate()
+	else:
+		block = yellow_block_scene.instantiate()
+	block.name = "block_%d_%d" % [position.x, position. y]
+	block.position = position - Vector2i(cell_size, cell_size)
+	add_child(block)
+		
+func remove_block(position):
+		var placed_block = get_node_or_null("block_%d_%d" % [position.x, position. y])
+		if placed_block:
+			placed_block.queue_free()

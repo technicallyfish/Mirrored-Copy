@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://brpr6dj5sf7d3"]
 
 [ext_resource type="Texture2D" uid="uid://ckwtjj6xgs6x1" path="res://assets/grid.png" id="1_ebq2e"]
+[ext_resource type="Script" uid="uid://cvxvttlucaptk" path="res://grid.gd" id="2_bghhw"]
+[ext_resource type="PackedScene" uid="uid://b1p4mb8mytp2i" path="res://block_blue.tscn" id="3_fqc2p"]
+[ext_resource type="PackedScene" uid="uid://c62gfp6pj0yle" path="res://block_yellow.tscn" id="4_g2qvd"]
 
 [node name="grid" type="Sprite2D" unique_id=1531137454]
 texture = ExtResource("1_ebq2e")
+script = ExtResource("2_bghhw")
+blue_block_scene = ExtResource("3_fqc2p")
+yellow_block_scene = ExtResource("4_g2qvd")
