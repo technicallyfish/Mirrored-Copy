@@ -4,6 +4,11 @@ signal grid_updated
 
 @export var is_player_grid : bool
 
+@export var is_x_grid : bool
+@export var is_y_grid : bool
+@export var is_xy_pos_grid : bool
+@export var is_xy_neg_grid : bool
+
 @export var blue_block_scene : PackedScene
 @export var yellow_block_scene : PackedScene
 
@@ -47,11 +52,17 @@ func generate_blocks(total_blocks):
 
 func generate_mirrored_grid_data():
 	mirrored_grid_data = grid_data.duplicate(true)
-	for grid_y in range(3):
-		var og_left = mirrored_grid_data[grid_y][0]
-		mirrored_grid_data[grid_y][0] = mirrored_grid_data[grid_y][2]
-		mirrored_grid_data[grid_y][2] = og_left
-
+	if is_x_grid || is_xy_pos_grid:
+		for grid_y in range(3):
+			var og_left = mirrored_grid_data[grid_y][0]
+			mirrored_grid_data[grid_y][0] = mirrored_grid_data[grid_y][2]
+			mirrored_grid_data[grid_y][2] = og_left
+	if is_y_grid || is_xy_pos_grid:
+		for grid_x in range(3):
+			var og_top = mirrored_grid_data[0][grid_x]
+			mirrored_grid_data[0][grid_x] = mirrored_grid_data[2][grid_x]
+			mirrored_grid_data[2][grid_x] = og_top
+		
 # player functions
 func _input(event: InputEvent) -> void:
 	if not is_player_grid:
