@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cgbqfl2ftv8ks"]
+
+[ext_resource type="Texture2D" uid="uid://bffqa7m7iecuc" path="res://assets/mirror.png" id="1_scjey"]
+
+[node name="mirror" type="Sprite2D" unique_id=1736776736]
+texture = ExtResource("1_scjey")

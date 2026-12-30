@@ -3,6 +3,8 @@ extends Node
 @onready var mirror_grid = $Camera2D/mirrorGrid
 @onready var player_grid = $Camera2D/playerGrid
 
+@onready var mirror = $mirror
+
 var total_blocks = 4
 
 # Called when the node enters the scene tree for the first time.
@@ -19,6 +21,7 @@ func _process(delta: float) -> void:
 func new_game():
 	player_grid.clear_grid()
 	mirror_grid.clear_grid()
+	mirror_grid.generate_mirror(mirror)
 	mirror_grid.generate_blocks(total_blocks)
 	
 func _on_player_grid_updated() -> void:

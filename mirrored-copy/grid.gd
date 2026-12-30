@@ -2,6 +2,8 @@ extends Sprite2D
 
 signal grid_updated
 
+@export var single_mirror_mode : bool
+
 @export var is_player_grid : bool
 
 @export var is_x_grid : bool
@@ -20,17 +22,68 @@ var global_pos : Vector2i
 var grid_size : int
 var cell_size : int
 
+var mirror_location
+
 var placed = 1
 var empty = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if single_mirror_mode:
+		is_x_grid = false
+		is_y_grid = false
+		is_xy_pos_grid = false
+		is_xy_neg_grid = false
 	grid_size = texture.get_width()
 	cell_size = grid_size / 3
 	clear_grid()
 
+func generate_mirror(mirror) -> void:
+	#if not single_mirror_mode: 
+		#return;
+	mirror_location = randi() % 8
+	print(mirror_location)
+	# start left, move clockwise
+	if mirror_location == 0 or mirror_location == 4:
+		is_x_grid = true
+		if mirror_location == 0:
+			mirror.rotation_degrees = 0
+			mirror.position = Vector2(-25, 300)
+		else:
+			mirror.rotation_degrees = 0
+			mirror.position = Vector2(625, 300)
+	elif mirror_location == 2 or mirror_location == 6:
+		is_y_grid = true
+		if mirror_location == 2:
+			mirror.rotation_degrees = 90
+			mirror.position = Vector2(300, -25)
+		else:
+			mirror.rotation_degrees = 90
+			mirror.position = Vector2(300, 625)
+	elif mirror_location == 1 or mirror_location == 5:
+		is_xy_pos_grid = true
+		if mirror_location == 1:
+			mirror.rotation_degrees = 45
+			mirror.position = Vector2(-25, -25)
+		else:
+			mirror.rotation_degrees = 45
+			mirror.position = Vector2(625, 625)
+	else:
+		is_xy_neg_grid = true
+		if mirror_location == 3:
+			mirror.rotation_degrees = 135
+			mirror.position = Vector2(625, -25)
+		else:
+			mirror.rotation_degrees = 135
+			mirror.position = Vector2(-25, 625)
+
 # level functions
 func clear_grid():
+	if single_mirror_mode:
+		is_x_grid = false
+		is_y_grid = false
+		is_xy_pos_grid = false
+		is_xy_neg_grid = false
 	grid_data = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
 	for child in get_children():
 		child.queue_free()

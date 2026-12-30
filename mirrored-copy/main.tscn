@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bg2253l3nync" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://brpr6dj5sf7d3" path="res://grid.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://bhccfrhv84acs" path="res://assets/grid_yellow.png" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cgbqfl2ftv8ks" path="res://mirror.tscn" id="4_1bvp3"]
 
 [node name="main" type="Node" unique_id=452103639]
 script = ExtResource("1_0xm2m")
@@ -11,35 +13,48 @@ position = Vector2(300, 300)
 
 [node name="mirrorGrid" parent="Camera2D" unique_id=1531137454 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, 0)
-is_xy_pos_grid = true
+texture = ExtResource("3_h2yge")
+single_mirror_mode = true
+is_x_grid = true
 
 [node name="mirrorGridE" parent="Camera2D" unique_id=748410764 instance=ExtResource("1_ig7tw")]
 position = Vector2(650, 0)
+texture = ExtResource("3_h2yge")
 is_x_grid = true
 
 [node name="mirrorGridN" parent="Camera2D" unique_id=1364837466 instance=ExtResource("1_ig7tw")]
 position = Vector2(0, -650)
+texture = ExtResource("3_h2yge")
 is_y_grid = true
 
 [node name="mirrorGridS" parent="Camera2D" unique_id=1573909722 instance=ExtResource("1_ig7tw")]
 position = Vector2(0, 650)
+texture = ExtResource("3_h2yge")
 is_y_grid = true
 
 [node name="mirrorGridNW" parent="Camera2D" unique_id=1730420454 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, -650)
+texture = ExtResource("3_h2yge")
 is_xy_pos_grid = true
 
 [node name="mirrorGridSE" parent="Camera2D" unique_id=725682296 instance=ExtResource("1_ig7tw")]
 position = Vector2(650, 650)
+texture = ExtResource("3_h2yge")
 is_xy_pos_grid = true
 
 [node name="mirrorGridNE" parent="Camera2D" unique_id=1178622377 instance=ExtResource("1_ig7tw")]
 position = Vector2(650, -650)
+texture = ExtResource("3_h2yge")
 is_xy_neg_grid = true
 
 [node name="mirrorGridSW" parent="Camera2D" unique_id=1052162179 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, 650)
+texture = ExtResource("3_h2yge")
 is_xy_neg_grid = true
 
 [node name="playerGrid" parent="Camera2D" unique_id=867841846 instance=ExtResource("1_ig7tw")]
+single_mirror_mode = true
 is_player_grid = true
+
+[node name="mirror" parent="." unique_id=1736776736 instance=ExtResource("4_1bvp3")]
+position = Vector2(-25, 300)
