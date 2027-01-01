@@ -2,7 +2,7 @@ extends Sprite2D
 
 signal grid_updated
 
-@export var single_mirror_mode : bool
+@export var single_mirror_mode : bool = true
 
 @export var is_player_grid : bool
 

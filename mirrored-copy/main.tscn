@@ -10,11 +10,11 @@ script = ExtResource("1_0xm2m")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1288712203]
 position = Vector2(300, 300)
+zoom = Vector2(0.75, 0.75)
 
 [node name="mirrorGrid" parent="Camera2D" unique_id=1531137454 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, 0)
 texture = ExtResource("3_h2yge")
-single_mirror_mode = true
 is_x_grid = true
 
 [node name="mirrorGridE" parent="Camera2D" unique_id=748410764 instance=ExtResource("1_ig7tw")]
@@ -53,7 +53,6 @@ texture = ExtResource("3_h2yge")
 is_xy_neg_grid = true
 
 [node name="playerGrid" parent="Camera2D" unique_id=867841846 instance=ExtResource("1_ig7tw")]
-single_mirror_mode = true
 is_player_grid = true
 
 [node name="mirror" parent="." unique_id=1736776736 instance=ExtResource("4_1bvp3")]
