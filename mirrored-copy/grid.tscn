@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://brpr6dj5sf7d3"]
 
-[ext_resource type="Texture2D" uid="uid://k8ixt8v3cs22" path="res://assets/grid_blue.png" id="1_bghhw"]
 [ext_resource type="Script" uid="uid://cvxvttlucaptk" path="res://grid.gd" id="2_bghhw"]
-[ext_resource type="PackedScene" uid="uid://b1p4mb8mytp2i" path="res://block_blue.tscn" id="3_fqc2p"]
+[ext_resource type="PackedScene" uid="uid://b1p4mb8mytp2i" path="res://block_target.tscn" id="3_g2qvd"]
 [ext_resource type="PackedScene" uid="uid://kgt0niq2ioef" path="res://block_mirror.tscn" id="4_05i0m"]
-[ext_resource type="PackedScene" uid="uid://c62gfp6pj0yle" path="res://block_yellow.tscn" id="4_g2qvd"]
+[ext_resource type="PackedScene" uid="uid://c62gfp6pj0yle" path="res://block_player.tscn" id="5_05i0m"]
 [ext_resource type="Texture2D" uid="uid://cdk3v53ls1l6o" path="res://assets/grid_mirror.png" id="5_fqc2p"]
+[ext_resource type="Texture2D" uid="uid://bp3xpph4ijpji" path="res://assets/grid_target.png" id="6_05i0m"]
 
 [node name="grid" type="Sprite2D" unique_id=1531137454]
-texture = ExtResource("1_bghhw")
+texture = ExtResource("6_05i0m")
 script = ExtResource("2_bghhw")
-blue_block_scene = ExtResource("3_fqc2p")
+target_block_scene = ExtResource("3_g2qvd")
 mirror_block_scene = ExtResource("4_05i0m")
-yellow_block_scene = ExtResource("4_g2qvd")
-default_grid_texture = ExtResource("1_bghhw")
+player_block_scene = ExtResource("5_05i0m")
+default_grid_texture = ExtResource("6_05i0m")
 mirror_grid_texture = ExtResource("5_fqc2p")

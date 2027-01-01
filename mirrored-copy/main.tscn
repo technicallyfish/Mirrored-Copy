@@ -3,8 +3,13 @@
 [ext_resource type="Script" uid="uid://bg2253l3nync" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://brpr6dj5sf7d3" path="res://grid.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://ctqx1egf7hypn" path="res://assets/stars.png" id="2_lquwl"]
-[ext_resource type="Texture2D" uid="uid://bhccfrhv84acs" path="res://assets/grid_yellow.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://c1pn2pvd5duiy" path="res://assets/grid_player_border.png" id="3_4c57u"]
 [ext_resource type="PackedScene" uid="uid://cgbqfl2ftv8ks" path="res://mirror.tscn" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://b1g02m4lbbph2" path="res://assets/grid_player.png" id="5_4c57u"]
+[ext_resource type="PackedScene" uid="uid://xfwc80874wjj" path="res://ui_next_round.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://dbrj81r2lydgv" path="res://ui_game.tscn" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://d3utl47e5y3f5" path="res://assets/logo.png" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://doh4rx5lkveby" path="res://ui_leaderboard.tscn" id="8_kek77"]
 
 [node name="main" type="Node" unique_id=452103639]
 script = ExtResource("1_0xm2m")
@@ -45,6 +50,9 @@ offset_bottom = 1000.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="GridPlayerBorder" type="Sprite2D" parent="Camera2D" unique_id=49521932]
+texture = ExtResource("3_4c57u")
+
 [node name="mirrorGrid" parent="Camera2D" unique_id=1531137454 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, 0)
 is_x_grid = true
@@ -78,8 +86,46 @@ position = Vector2(-650, 650)
 is_xy_neg_grid = true
 
 [node name="playerGrid" parent="Camera2D" unique_id=867841846 instance=ExtResource("1_ig7tw")]
-texture = ExtResource("3_h2yge")
+texture = ExtResource("5_4c57u")
 is_player_grid = true
 
 [node name="mirror" parent="." unique_id=1736776736 instance=ExtResource("4_1bvp3")]
 position = Vector2(-25, 300)
+
+[node name="next_round" parent="." unique_id=1847491576 instance=ExtResource("6_7mycd")]
+anchors_preset = -1
+anchor_left = -0.42400002
+anchor_top = 0.628
+anchor_right = -0.42400002
+anchor_bottom = 0.628
+offset_left = 3042.44
+offset_top = -895.32
+offset_right = 3042.44
+offset_bottom = -895.32
+
+[node name="Control" parent="." unique_id=503601246 instance=ExtResource("7_272bh")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 677.0001
+offset_top = -1019.0
+offset_right = 677.0001
+offset_bottom = -1019.0
+
+[node name="Control2" parent="." unique_id=1447969478 instance=ExtResource("8_kek77")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2103.0
+offset_top = 78.0
+offset_right = -2103.0
+offset_bottom = 78.0
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=706513372]
+position = Vector2(-1089.9999, -495.99994)
+scale = Vector2(0.86204886, 0.786385)
+texture = ExtResource("8_5vw27")

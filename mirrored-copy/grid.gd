@@ -11,9 +11,9 @@ signal grid_updated
 @export var is_xy_pos_grid : bool
 @export var is_xy_neg_grid : bool
 
-@export var blue_block_scene : PackedScene
+@export var target_block_scene : PackedScene
 @export var mirror_block_scene : PackedScene
-@export var yellow_block_scene : PackedScene
+@export var player_block_scene : PackedScene
 
 @export var default_grid_texture : Texture2D
 @export var mirror_grid_texture : Texture2D
@@ -158,16 +158,16 @@ func _input(event: InputEvent) -> void:
 func place_block(position, grid_mirror_match):
 	var block
 	if is_player_grid:
-		block = yellow_block_scene.instantiate()
+		block = player_block_scene.instantiate()
 	elif grid_mirror_match: 
 		block = mirror_block_scene.instantiate()
 	else:
-		block = blue_block_scene.instantiate()
+		block = target_block_scene.instantiate()
 	block.name = "block_%d_%d" % [position.x, position. y]
 	block.position = position - Vector2i(cell_size, cell_size)
 	add_child(block)
 		
 func remove_block(position):
-		var placed_block = get_node_or_null("block_%d_%d" % [position.x, position. y])
-		if placed_block:
-			placed_block.queue_free()
+	var placed_block = get_node_or_null("block_%d_%d" % [position.x, position. y])
+	if placed_block:
+		placed_block.queue_free()

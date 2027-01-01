@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c62gfp6pj0yle"]
 
-[ext_resource type="Texture2D" uid="uid://dhrj7lhftnauq" path="res://assets/block_yellow.png" id="1_ypqur"]
+[ext_resource type="Texture2D" uid="uid://dnwujg4o480d4" path="res://assets/block_player.png" id="1_ypqur"]
 
 [node name="block_yellow" type="Sprite2D" unique_id=595531591]
 texture = ExtResource("1_ypqur")
