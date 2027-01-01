@@ -12,7 +12,14 @@ signal grid_updated
 @export var is_xy_neg_grid : bool
 
 @export var blue_block_scene : PackedScene
+@export var mirror_block_scene : PackedScene
 @export var yellow_block_scene : PackedScene
+
+@export var default_grid_texture : Texture2D
+@export var mirror_grid_texture : Texture2D
+
+#@export var default_block_texture : Texture2D
+#@export var mirror_block_texture : Texture2D
 
 var grid_data : Array
 var grid_coords : Array
@@ -22,7 +29,7 @@ var global_pos : Vector2i
 var grid_size : int
 var cell_size : int
 
-var mirror_location
+#var mirror_location
 
 var placed = 1
 var empty = 0
@@ -38,10 +45,16 @@ func _ready() -> void:
 	cell_size = grid_size / 3
 	clear_grid()
 
-func generate_mirror(mirror) -> void:
+func change_texture(clear: bool) -> void:
+	if clear:
+		texture = default_grid_texture
+	else:
+		texture = mirror_grid_texture
+
+func generate_mirror(mirror, mirror_location) -> void:
 	#if not single_mirror_mode: 
 		#return;
-	mirror_location = randi() % 8
+	#mirror_location = randi() % 8
 	print(mirror_location)
 	# start left, move clockwise
 	if mirror_location == 0 or mirror_location == 4:
@@ -88,7 +101,7 @@ func clear_grid():
 	for child in get_children():
 		child.queue_free()
 
-func generate_blocks(total_blocks):
+func generate_blocks(total_blocks, grid_mirror_match):
 	if is_player_grid:
 		return
 	
@@ -100,7 +113,7 @@ func generate_blocks(total_blocks):
 		
 		if grid_data[grid_y][grid_x] == empty:
 			grid_data[grid_y][grid_x] = placed
-			place_block(Vector2i(grid_x * cell_size, grid_y * cell_size))
+			place_block(Vector2i(grid_x * cell_size, grid_y * cell_size), grid_mirror_match)
 			blocks_placed_count += 1
 	generate_mirrored_grid_data()
 
@@ -134,7 +147,7 @@ func _input(event: InputEvent) -> void:
 			grid_pos = Vector2i(global_pos / cell_size)
 			if grid_data[grid_pos.y][grid_pos.x] == empty:
 				grid_data[grid_pos.y][grid_pos.x] = placed
-				place_block(grid_pos * cell_size)
+				place_block(grid_pos * cell_size, false)
 				print(grid_data)
 			else:
 				grid_data[grid_pos.y][grid_pos.x] = empty
@@ -142,12 +155,14 @@ func _input(event: InputEvent) -> void:
 				print(grid_data)
 			grid_updated.emit()
 	
-func place_block(position):
+func place_block(position, grid_mirror_match):
 	var block
 	if is_player_grid:
-		block = blue_block_scene.instantiate()
-	else:
 		block = yellow_block_scene.instantiate()
+	elif grid_mirror_match: 
+		block = mirror_block_scene.instantiate()
+	else:
+		block = blue_block_scene.instantiate()
 	block.name = "block_%d_%d" % [position.x, position. y]
 	block.position = position - Vector2i(cell_size, cell_size)
 	add_child(block)

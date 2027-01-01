@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://kgt0niq2ioef"]
+
+[ext_resource type="Texture2D" uid="uid://6n76c4x8rme4" path="res://assets/block_mirror.png" id="1_he4h5"]
+
+[node name="block_mirror" type="Sprite2D" unique_id=339710046]
+texture = ExtResource("1_he4h5")

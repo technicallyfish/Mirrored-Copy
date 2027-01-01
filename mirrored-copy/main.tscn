@@ -2,57 +2,83 @@
 
 [ext_resource type="Script" uid="uid://bg2253l3nync" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://brpr6dj5sf7d3" path="res://grid.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://ctqx1egf7hypn" path="res://assets/stars.png" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://bhccfrhv84acs" path="res://assets/grid_yellow.png" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cgbqfl2ftv8ks" path="res://mirror.tscn" id="4_1bvp3"]
 
 [node name="main" type="Node" unique_id=452103639]
 script = ExtResource("1_0xm2m")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=301360983]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=215161141]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17254902, 0.24313726, 0.37254903, 1)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1724845157]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_lquwl")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1288712203]
 position = Vector2(300, 300)
-zoom = Vector2(0.75, 0.75)
+zoom = Vector2(0.72, 0.72)
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=1603750183]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="mirrorGrid" parent="Camera2D" unique_id=1531137454 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, 0)
-texture = ExtResource("3_h2yge")
 is_x_grid = true
-
-[node name="mirrorGridE" parent="Camera2D" unique_id=748410764 instance=ExtResource("1_ig7tw")]
-position = Vector2(650, 0)
-texture = ExtResource("3_h2yge")
-is_x_grid = true
-
-[node name="mirrorGridN" parent="Camera2D" unique_id=1364837466 instance=ExtResource("1_ig7tw")]
-position = Vector2(0, -650)
-texture = ExtResource("3_h2yge")
-is_y_grid = true
-
-[node name="mirrorGridS" parent="Camera2D" unique_id=1573909722 instance=ExtResource("1_ig7tw")]
-position = Vector2(0, 650)
-texture = ExtResource("3_h2yge")
-is_y_grid = true
 
 [node name="mirrorGridNW" parent="Camera2D" unique_id=1730420454 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, -650)
-texture = ExtResource("3_h2yge")
 is_xy_pos_grid = true
 
-[node name="mirrorGridSE" parent="Camera2D" unique_id=725682296 instance=ExtResource("1_ig7tw")]
-position = Vector2(650, 650)
-texture = ExtResource("3_h2yge")
-is_xy_pos_grid = true
+[node name="mirrorGridN" parent="Camera2D" unique_id=1364837466 instance=ExtResource("1_ig7tw")]
+position = Vector2(0, -650)
+is_y_grid = true
 
 [node name="mirrorGridNE" parent="Camera2D" unique_id=1178622377 instance=ExtResource("1_ig7tw")]
 position = Vector2(650, -650)
-texture = ExtResource("3_h2yge")
 is_xy_neg_grid = true
+
+[node name="mirrorGridE" parent="Camera2D" unique_id=748410764 instance=ExtResource("1_ig7tw")]
+position = Vector2(650, 0)
+is_x_grid = true
+
+[node name="mirrorGridSE" parent="Camera2D" unique_id=725682296 instance=ExtResource("1_ig7tw")]
+position = Vector2(650, 650)
+is_xy_pos_grid = true
+
+[node name="mirrorGridS" parent="Camera2D" unique_id=1573909722 instance=ExtResource("1_ig7tw")]
+position = Vector2(0, 650)
+is_y_grid = true
 
 [node name="mirrorGridSW" parent="Camera2D" unique_id=1052162179 instance=ExtResource("1_ig7tw")]
 position = Vector2(-650, 650)
-texture = ExtResource("3_h2yge")
 is_xy_neg_grid = true
 
 [node name="playerGrid" parent="Camera2D" unique_id=867841846 instance=ExtResource("1_ig7tw")]
+texture = ExtResource("3_h2yge")
 is_player_grid = true
 
 [node name="mirror" parent="." unique_id=1736776736 instance=ExtResource("4_1bvp3")]
