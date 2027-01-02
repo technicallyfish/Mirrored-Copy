@@ -13,6 +13,15 @@ extends Node
 
 @onready var mirror = $mirror
 
+@onready var complete_round_ui = $complete_round_ui
+@onready var round_time_label = $round_ui/Panel/time_label
+@onready var rounds_completed_label = $round_ui/Panel/score_label
+
+var time_elapsed = 0.0
+var rounds_completed = 0
+
+var round_over = false
+
 var mirror_grids = []
 var mirror_grid
 var total_blocks = 4
@@ -31,10 +40,16 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if not round_over:
+		time_elapsed += delta
+		var minutes = int(time_elapsed / 60)
+		var seconds = int(time_elapsed) % 60
+		round_time_label.text = "%02d:%02d" % [minutes, seconds]
 
 # level functions
 func new_game():
+	round_over = false
+	complete_round_ui.hide() 
 	grid_location = randi() % 8
 	mirror_grid = mirror_grids[grid_location]
 	
@@ -55,7 +70,13 @@ func new_game():
 	
 func _on_player_grid_updated() -> void:
 	if player_grid.grid_data == mirror_grid.mirrored_grid_data:
+		round_over = true
+		complete_round_ui.show()
 		print("yay we have a winner")
-		await get_tree().create_timer(0.5).timeout
+		rounds_completed += 1
+		rounds_completed_label.text = "%d/10" % [rounds_completed]
+		
+		await $complete_round_ui/Panel/Button.pressed
+		#await get_tree().create_timer(0.5).timeout
 		# remember to add a way to stop clicks between levels
 		new_game()
